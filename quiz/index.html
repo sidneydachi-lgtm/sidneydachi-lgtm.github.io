@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Quiz Provas R+</title>
-<meta name="claude:search" content="Banco de questões clicável com 26 provas de residência R+ em Clínica Médica (AMRIGS, AMP, ENARE, SUS-SP, USP-RP e USP-SP, 2021 a 2026), 1.660 questões separadas por especialidade em blocos de 10. A pessoa responde, vê o gabarito e o comentário de cada alternativa, acompanha o placar e revisa os erros. Simulado, flashcards de prova.">
+<meta name="claude:search" content="Banco de questões clicável com 26 provas de residência R+ em Clínica Médica (AMRIGS, AMP, ENARE, SUS-SP, USP-RP e USP-SP, 2021 a 2026), 1.660 questões para resolver por especialidade ou por prova, em blocos de 10. A pessoa responde, vê o gabarito e o comentário de cada alternativa, acompanha o placar e revisa os erros. Simulado, flashcards de prova.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f4a56"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quiz R+">
@@ -21,6 +21,8 @@ main{padding:18px 0 60px}h2{font-size:21px;line-height:1.25;margin:18px 0 8px}
 .esp:hover,button.op:hover{background:var(--soft)}
 .esp span{display:flex;justify-content:space-between;gap:12px}.esp b{font-size:18px}
 .bar{height:8px;border-radius:4px;background:var(--soft);display:flex;overflow:hidden;margin-top:6px}.bar i{background:var(--ok)}.bar i+i{background:var(--no)}
+.abas{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:14px}
+.abas button{background:none;border:0;border-bottom:4px solid transparent;color:var(--mut);padding:10px 4px}.abas [aria-current=page]{color:var(--ink);font-weight:700;border-color:var(--acc)}
 .bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
 .bl button{border:1px solid var(--line);border-radius:10px;background:none;padding:8px 6px;line-height:1.25}.bl small{display:block;color:var(--mut);font-size:14px}
 .bl .done{background:var(--okb);border-color:var(--ok)}
@@ -43,44 +45,54 @@ main{padding:18px 0 60px}h2{font-size:21px;line-height:1.25;margin:18px 0 8px}
 .go:disabled{opacity:.6}.big{font-size:52px;font-weight:700;line-height:1;margin:6px 0}
 label{display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;flex:none}
 </style></head><body>
-<header><div class="in" id="top"><h1>Quiz Provas R+</h1><p>1.660 questões de Clínica Médica por especialidade</p></div></header>
+<header><div class="in" id="top"><h1>Quiz Provas R+</h1><p>1.660 questões de Clínica Médica</p></div></header>
 <main><div class="in" id="app"><p>Abrindo as questões…</p></div></main>
 <script type="application/json" id="meta">[{"s": "cardiologia", "t": "Cardiologia", "n": 231, "c": 231}, {"s": "infectologia", "t": "Infectologia", "n": 196, "c": 196}, {"s": "gastroenterologia-e-hepatologia", "t": "Gastroenterologia e hepatologia", "n": 195, "c": 195}, {"s": "endocrinologia-e-metabologia", "t": "Endocrinologia e metabologia", "n": 165, "c": 165}, {"s": "pneumologia", "t": "Pneumologia", "n": 127, "c": 127}, {"s": "nefrologia", "t": "Nefrologia", "n": 119, "c": 119}, {"s": "neurologia", "t": "Neurologia", "n": 110, "c": 110}, {"s": "hematologia", "t": "Hematologia", "n": 102, "c": 102}, {"s": "reumatologia", "t": "Reumatologia", "n": 92, "c": 92}, {"s": "terapia-intensiva-e-emergencia", "t": "Terapia intensiva e emergência", "n": 77, "c": 77}, {"s": "oncologia", "t": "Oncologia", "n": 76, "c": 76}, {"s": "medicina-hospitalar-preventiva-e-etica", "t": "Medicina hospitalar, preventiva e ética", "n": 56, "c": 56}, {"s": "dermatologia", "t": "Dermatologia", "n": 41, "c": 41}, {"s": "geriatria", "t": "Geriatria", "n": 31, "c": 31}, {"s": "psiquiatria", "t": "Psiquiatria", "n": 24, "c": 24}, {"s": "cuidados-paliativos", "t": "Cuidados paliativos", "n": 18, "c": 18}]</script>
+<script type="application/json" id="ind">{"p": [{"s": "prova-amrigs-2026", "t": "AMRIGS 2026", "n": 25, "i": 115}, {"s": "prova-amrigs-2025", "t": "AMRIGS 2025", "n": 25, "i": 90}, {"s": "prova-amrigs-2024", "t": "AMRIGS 2024", "n": 30, "i": 60}, {"s": "prova-amrigs-2023", "t": "AMRIGS 2023", "n": 30, "i": 30}, {"s": "prova-amrigs-2022", "t": "AMRIGS 2022", "n": 30, "i": 0}, {"s": "prova-amp-2026", "t": "AMP 2026", "n": 50, "i": 390}, {"s": "prova-amp-2025", "t": "AMP 2025", "n": 50, "i": 340}, {"s": "prova-amp-2024", "t": "AMP 2024", "n": 50, "i": 290}, {"s": "prova-amp-2023", "t": "AMP 2023", "n": 50, "i": 240}, {"s": "prova-amp-2022", "t": "AMP 2022", "n": 50, "i": 190}, {"s": "prova-amp-2021", "t": "AMP 2021", "n": 50, "i": 140}, {"s": "prova-enare-2026", "t": "ENARE 2026", "n": 80, "i": 520}, {"s": "prova-enare-2025", "t": "ENARE 2025", "n": 80, "i": 440}, {"s": "prova-sus-sp-2026", "t": "SUS-SP 2026", "n": 50, "i": 850}, {"s": "prova-sus-sp-2025", "t": "SUS-SP 2025", "n": 50, "i": 750}, {"s": "prova-sus-sp-2025-paliativa", "t": "SUS-SP 2025 Paliativa", "n": 50, "i": 800}, {"s": "prova-sus-sp-2024", "t": "SUS-SP 2024", "n": 50, "i": 700}, {"s": "prova-sus-sp-2023", "t": "SUS-SP 2023", "n": 50, "i": 650}, {"s": "prova-sus-sp-2022", "t": "SUS-SP 2022", "n": 50, "i": 600}, {"s": "prova-usp-rp-2026", "t": "USP-RP 2026", "n": 100, "i": 1200}, {"s": "prova-usp-rp-2025", "t": "USP-RP 2025", "n": 100, "i": 1100}, {"s": "prova-usp-rp-2024", "t": "USP-RP 2024", "n": 100, "i": 1000}, {"s": "prova-usp-rp-2023", "t": "USP-RP 2023", "n": 100, "i": 900}, {"s": "prova-usp-sp-2026", "t": "USP-SP 2026", "n": 120, "i": 1540}, {"s": "prova-usp-sp-2025", "t": "USP-SP 2025", "n": 120, "i": 1420}, {"s": "prova-usp-sp-2024", "t": "USP-SP 2024", "n": 120, "i": 1300}], "k": "fA dC dC dA cC nC gC eB bX hA jX bB bX bB iD bB iB aB dC bD hB dD dA fC iD gD dD eB eC dB jC oD jA oB jC jD jC jC gB jA eB cA aA dD dD dA bB dC eD cA oA dB jB bD jD lB fC bC eC bC cX mB fA fD gA mX bD bB fD gC cC eB gD dD dB eX eA dC jC aA bB bA dB eD bD eA fA mB hC bB cB dC eB dB fB cC aA aB jA aD gD aD cD fD eB dB cD eD dC fC aA iA dA aA eB aX dB dC dA iB bD bB gD nC bC aC eC aX eB fB dA fC dC dC fA gC hB dD bA gB aC hC eA bD aC eA jD jE lE iB dA jD kA bB jE iB iC iC gE gD cA cC cB cD cC cE cA cC cA cE cC bB eC cE aA aC aB aB aC gB dB aA aD aB aE aB aD aC aE aA eC bC bA eA eD eX gB gA gC gD aD iE iC cC cA cD cE cC hE hB hC hB hA dC bE oB bA bA fD fC fB fA fE aB fB aC aD aA aE aB aB aB aD aD aB aA aC aE aD aB gD aB aB aC aC aD aA aE aD hC cB eB eA eD dB dB dD dC fA dB gD iC dE dE gB cB cA cE cC cB cA cE cC cB cC cA cB cX cD cC cC kB cE cE cD cE cC cD cC cX aA aC aE fB aD aB aC aD aA aE pD cD aD fD bE bB mE aD aE aC aD aA aB cE cB cA cD cB cA cE cB aD hD dA dC eB eD dC bE oB hE bD gC fE dC aC aA aC aC aA dC dA dC dC dA jE eD gD gA gE gB dC gA aB hA kB kD fC fD fB fE fA hE fC hB hD pB aB aA aC aD aE aA aB eB aB dA aB cE aD cB jA cB dE iB iC cD bC bB bD iB dE aB dD fE gE aD aB aE bA mE hA kB kA bA hE eX eD jB kC gE aC mE cD cC cC cE cD cC cD cE cD cA lB lD cC cD cB aB aA aD dE aC aC aE aC aB aE aA aE fA bD bA iE dC bD bA cA fA kA kE bA hC bB mA bD bD oB eA bE bE cE hE hD iA cD bA bE bB bA gD aE aB aE mA cC oC gB fC cC aD hD fA aE aD bC gE cA dC aA oD gC gB gX aA pD bD kE aD gE dD mB bC bA cD bE gX bB iX aD oA eB bC eE fA bD bD bD bE cC dD fE bC hX cD cC dA dD gA gB kC fC fB cA hA cA cC hE dB eC cD mA dC jB eE mB eD bE bB gC bE pE hB bB bC bB gE bD cB cC nE iD kE oX cC bE aE gD gB bD cB kE oB lD cE aB dC fE gC hE bD bD fE cD hA bA mB bE aE bA hB aE fD hX iC gE bD iD cC hD aA aD aC aB aD jD dB aC aD eA dB jC fD dA dE bB iC iA hC iD bB eD eE bA aC cD dD cB cA bE cD gC jC kD pA fC fE fC fE fA lX cB nE lA nE hE iA bA kX fE nC gA aD bA bX bC eD mE hB jC bC dE dA bE bD dA dB aD aA aC eE cB bE hC aD kB gC oE aC fD aB aA aC kC jB aC kB dA cE fD oE aB jA gD bE gA jE kB aA dA aD cB cA cD cE cA cA dD gA bA aA fA dE gA hE jA jC oA aC dC bC bB eA fE dD cA cA fC kD hB aA gD jC kB hC bB bC gD bB iE iA cB bC fC pB nB dB cC pC pB aA jA aA gE jB cC eC bE dD eC dB fE fC jE jE jB bA bA eE hE hD bA bB bB dD bB bA cE eD eD eD gB gB dC dC kB pB pD pC kD kX kX cD cB aA hC aE aB aA fC aA jA aA eE jB pB pB kC kD fX jC gC nD bB bA gC eB bA dC kX kD bE kC lD kE kB nE nA nD nE kD kE kA kB lB lB lB iD fB fC fD fE gB gE gC kE gA gE gB gC eA dC iD fC bA dE fD fA cB fB dB gE eC gB oD hA mA bB hB iC bE eE bD dD dE nB eC aD aC cA cB aA gC fA hE bA aB dD gC eC cD bE iB eD cE iC hE gA dD bE eD hD eA lA fC hC hC fA fC fA dB dD bD cC fD gB mA mC eB iA bC eA mA aC aD cB dA dD cA cA iC bB dA dA iB mD dA kD bD dD lB cA cD hD jD fC iD mB eB eB eA dC bB aA jD aD aA dB cB bB aD dB hD bB iA eA bC iD cC cC eB aC aC bC jB eD oA mC nB oB fA fD iA hA cD eD cD mB eA eD aA iC iA aB iC bB fC fA bA bD aD aB aC aA aD aB aC lA bB mD bB bB mC iA hA mB mD mA dD dB dC dC dC dA dB dA dC cA dB cC cA cB cC cC dD cA gC gD gC hD hD hD hC hC kB hB hC bC bC bA bA bB bD bA fA kB fB dA fC fA hC lC lA lC fC bB hC kC kC kD kB kD kC eD eA eB eD eA bB eD eA eA iB iC iB iA eA iA fA iB iA iA jB gB mD hC jB hB kA jC eA eD oC dD lA cD eA fCD fB bC fB gA fD cA kB iC iD hB lC hA hB iA lB hC fB cA fA cA cC bA aC aD aB mC kA dC cD gC hB bD kA eC eB iD aC mB jC dD cA bB bC dA kC eA iC aB aC iA oB nC nB bD aB hA kD eB iC iB aC cD dB hA bB kD jA eC iA aC mA dD cB dC kA eB aA iAD aA dB nA hD bA dC nB hAB lAD pC bB dC nB bD cB cB dD dC eC iC iD iA dD cA eD iC cA iC cA aB kC fB eA fC jB dD fB kD hC pB hA iB mD aB gB kC gA nC mA dC hA bB kA lD fB fA cD hC hD bC kA hB pC bD jC lD iC mA mB dA bD bB aC aB bA mB dD nB cD dB aD dC eA eD aB aD dB bD bC bD cC iA aB eC kD gB iD iB kA bD eC aB hD iA aB cC jA gD eB oC fB bA bB cA aB aC aC aD aB aB jA dD aC dC dB dC dB dA dC dA cC eA aB cB lA lC cA dD cC lA lB cC hD cC hC hA hA hB hX hC hB hA mC iA bA bX mC bD bA bD bC bC fA hB dA fB fC fD gB fA fC gA gD gB bC gA gC gA gA bD kA kA fB kB kC pD pC eA eB eB eA eC eA cC eB eD aC lA aC dA cC lD lA dC lA eC aA aB cD dB fB bB bA jD aA jB iB iC iD iD fA fA gA jC jD jB jA jC jD jC aC iA mD gA gD cC oC aD hB aB lB cD aB lX lA cD gA lB aB nD eC gA bC oA jD hC fA jD iC dC cA bC jD iA cA aD dC dD eD lA cC aD eC lA aC bA eB nA eC fA fC bB gA jB lA hD gC jB bA cB bA bX bD cC cA jB dB aD kC lA lC lB lC aC dB dB kC cD lA hD bD fD fA fA dC iB bA bC gB lA lC dD gC cC lA gA kD lD fB aC aD oC nC iA eC eB fB nB hB hC bB eB gC lC iD gB kB fD iD eC eA fB jC kA hB jA cB hA dA gC kD aA bA dD dC hA eA aD aA lC aB aD jB dB jC jD jC aA hA eA iA bC gD dA iD iD aD dB lD eA fA cB hD eC kD fD gB eA cA gC kC lC eD eD lC lD lC aX gA nD lC cB gD iD aB jD aC cC aD jD dA eC kA bC aC cD mA jB cB cD iB oB lB aX iD cB gC aD dX nC nD dC nD nC cD cB jC mA bB bC bB fB bB kC gA iC iA cA eC bD jA bB bC gB fA aA kB nA cB mA jA aA cD hB"}</script>
 <script>{
-const M=JSON.parse(document.getElementById('meta').textContent),$=i=>document.getElementById(i),app=$('app'),L='ABCDE',KEY='provasrmais-v1';
+const M=JSON.parse(document.getElementById('meta').textContent),IND=JSON.parse(document.getElementById('ind').textContent),$=i=>document.getElementById(i),app=$('app'),L='ABCDE',KEY='provasrmais-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={a:{},auto:false},E=null,Q=[],C={},G={},F={},pos=0,view='home',lista=null,busy={},err={},db=null,sample=null,ucol=null;
 const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.a)S={a:d.a,auto:!!d.auto}}catch(e){}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 load();
+// Por questão (posição = id): x = especialidade, g = gabarito. Provas e especialidades dividem as mesmas respostas.
+const K=IND.k.split(' ').map((v,i)=>({i,x:M[v.charCodeAt(0)-97].s,g:v.slice(1).split('').join('/')}));
+const P=IND.p.map(p=>({...p,c:p.n,prova:true,ks:K.slice(p.i,p.i+p.n)}));for(const m of M)m.ks=K.filter(k=>k.x===m.s);
+const nomeE=x=>M.find(m=>m.s===x).t;
 // S.a = {especialidade:{idQuestao:letra}}, '-' = resposta vista sem responder
-const A=s=>S.a[s]||(S.a[s]={});
+const A=s=>S.a[s]||(S.a[s]={}),R=q=>S.a[q.x]?.[q.i];
 const ok=(q,l)=>q.g&&q.g!=='X'&&q.g.split('/').includes(l);
 const kind=(q,l)=>!l?'':q.g==='X'||l==='-'?'na':ok(q,l)?'ok':'no';
 let tmr={};
 const sync=s=>{save();if(!ucol)return;clearTimeout(tmr[s]);tmr[s]=setTimeout(()=>ucol.doc(s).set({a:A(s),t:Date.now()}).catch(()=>{}),900)};
-const res={}; // placar por especialidade guardado localmente
-const sum=s=>{const r=S.r?.[s];return r||{o:0,e:0}};
-const tally=()=>{if(!E||!Q.length)return;let o=0,e=0;for(const q of Q){const k=kind(q,A(E.s)[q.i]);if(k==='ok')o++;if(k==='no')e++}(S.r=S.r||{})[E.s]={o,e};save()};
-const saveR=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.r)S.r=d.r}catch(e){}
+const sum=m=>{let o=0,e=0;for(const q of m.ks){const k=kind(q,R(q));if(k==='ok')o++;if(k==='no')e++}return{o,e}};
 const top_=(h,p,b)=>{$('top').innerHTML=(b?`<button data-k="${b[0]}">${b[1]}</button>`:'')+`<h1>${esc(h)}</h1><p>${esc(p)}</p>`};
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const volta=()=>E.prova?['provas','Provas']:['home','Especialidades'];
 async function abrir(s){
- E=M.find(m=>m.s===s);view='esp';lista=null;Q=[];top_(E.t,E.n+' questões',['home','Especialidades']);app.innerHTML='<p>Abrindo as questões…</p>';
- try{const[q,c]=await Promise.all([get('dados/'+s+'.json'),get('coment/'+s+'.json').catch(()=>[])]);if(E.s!==s)return;Q=q;for(const x of c)C[x.i]=x;get('figs/'+s+'.json').then(f=>{Object.assign(F,f);document.querySelectorAll('img[data-f]').forEach(im=>{if(F[im.dataset.f])im.src=F[im.dataset.f]})}).catch(()=>{});tally();draw()}
- catch(e){app.innerHTML='<p>Não consegui abrir as questões. Verifique a internet.</p><button class="go" data-e="'+s+'">Tentar de novo</button>'}
+ const X=E=M.find(m=>m.s===s)||P.find(p=>p.s===s);view='esp';lista=null;Q=[];top_(E.t,E.n+' questões',volta());app.innerHTML='<p>Abrindo as questões…</p>';
+ const xs=[...new Set(X.ks.map(k=>k.x))];
+ try{const ps=await Promise.all(xs.map(async x=>{const[q,c]=await Promise.all([get('dados/'+x+'.json'),get('coment/'+x+'.json').catch(()=>[])]);return{q:q.map(y=>({...y,x})),c}}));
+  if(E!==X)return;for(const p of ps)for(const y of p.c)C[y.i]=y;
+  Q=ps.flatMap(p=>p.q);if(X.prova)Q=Q.filter(q=>q.p===X.t).sort((a,b)=>a.n-b.n);
+  for(const x of new Set(Q.filter(q=>q.im||q.oi).map(q=>q.x)))get('figs/'+x+'.json').then(f=>{Object.assign(F,f);document.querySelectorAll('img[data-f]').forEach(im=>{if(F[im.dataset.f])im.src=F[im.dataset.f]})}).catch(()=>{});
+  draw()}
+ catch(e){if(E===X)app.innerHTML='<p>Não consegui abrir as questões. Verifique a internet.</p><button class="go" data-e="'+s+'">Tentar de novo</button>'}
 }
+const linha=m=>{const r=sum(m);return`<button class="esp" data-e="${m.s}"><span><b>${esc(m.t)}</b><span>${m.n}</span></span><span class="mut">${r.o+r.e?`${r.o} certa${r.o===1?"":"s"}, ${r.e} errada${r.e===1?"":"s"}`:'Não iniciada'}</span><div class="bar"><i style="width:${r.o/m.n*100}%"></i><i style="width:${r.e/m.n*100}%"></i></div></button>`};
 function home(){
- top_('Quiz Provas R+','1.660 questões de Clínica Médica por especialidade');
- let o=0,e=0;M.forEach(m=>{const r=sum(m.s);o+=r.o;e+=r.e});
- app.innerHTML=`<p>${o+e?`Você respondeu <b>${o+e}</b> questões e acertou <b>${Math.round(o/(o+e)*100)}%</b>.`:'Escolha uma especialidade. As questões vêm em blocos de 10, das provas mais recentes para as mais antigas.'}</p>`+M.map(m=>{const r=sum(m.s);return`<button class="esp" data-e="${m.s}"><span><b>${esc(m.t)}</b><span>${m.n}</span></span><span class="mut">${r.o+r.e?`${r.o} certas, ${r.e} erradas`:'Não iniciada'}${m.c?` · ${m.c===m.n?'toda comentada':m.c+' já comentadas'}`:''}</span><div class="bar"><i style="width:${r.o/m.n*100}%"></i><i style="width:${r.e/m.n*100}%"></i></div></button>`}).join('')+`<p class="mut">Provas: AMRIGS 2022 a 2026, AMP 2021 a 2026, ENARE 2025 e 2026, SUS-SP 2022 a 2026, USP-RP 2023 a 2026 e USP-SP 2024 a 2026.</p>`;
+ const pv=view==='provas',{o,e}=sum({ks:K});top_('Quiz Provas R+','1.660 questões de Clínica Médica');
+ app.innerHTML=`<nav class="abas" aria-label="Como resolver"><button data-k="home" ${pv?'':'aria-current="page"'}>Por especialidade</button><button data-k="provas" ${pv?'aria-current="page"':''}>Por prova</button></nav>`
+ +(o+e?`<p>Você respondeu <b>${o+e}</b> questões e acertou <b>${Math.round(o/(o+e)*100)}%</b>.</p>`:'')
+ +`<p class="mut">${pv?'As questões seguem a ordem da prova, em blocos de 10. O que você já respondeu por especialidade aparece respondido aqui.':'Em blocos de 10, das provas mais recentes para as mais antigas. O que você já respondeu por prova aparece respondido aqui.'}</p>`
+ +(pv?P.map((p,k)=>{const b=p.t.split(' ')[0];return(k&&P[k-1].t.split(' ')[0]===b?'':`<h2>${b}</h2>`)+linha(p)}).join(''):M.map(linha).join(''));
 }
 function esp(){
- const a=A(E.s),er=Q.filter(q=>kind(q,a[q.i])==='no').length;top_(E.t,E.n+' questões',['home','Especialidades']);
- let h='<h2>Blocos</h2><div class="bl">';
- for(let x=0;x<Q.length;x+=10){const b=Q.slice(x,x+10);let n=0,o=0;b.forEach(q=>{if(a[q.i])n++;if(kind(q,a[q.i])==='ok')o++});h+=`<button data-b="${x}" class="${n===b.length?'done':''}">${x/10+1}<small>${n?`${o} certas em ${n}`:`${x+1} a ${x+b.length}`}</small></button>`}
- app.innerHTML=h+'</div>'+(er?`<p><button class="go" data-k="erros">Revisar meus ${er} erros</button></p>`:'')+`<h2>Comentários</h2><p>${E.c===Q.length?'Todas vêm comentadas, alternativa por alternativa. '+(E.s==='terapia-intensiva-e-emergencia'?'Nesta especialidade, as principais doses e condutas foram conferidas em diretrizes em dezembro de 2026. ':['cardiologia','endocrinologia-e-metabologia','gastroenterologia-e-hepatologia','hematologia','infectologia','nefrologia','neurologia','pneumologia'].includes(E.s)?'Em dezembro de 2026, doses e condutas desta especialidade foram relidas, e parte dos pontos que mudaram ou geravam dúvida foi comparada com diretrizes. ':'Em dezembro de 2026, doses e condutas desta especialidade foram relidas, mas ainda não comparadas com diretrizes. ')+'Os comentários foram escritos pelo Claude (IA), sem revisão de especialista: servem para estudo. Confira doses e condutas na diretriz atual antes de usar com paciente.':E.c?`${E.c} de ${Q.length} questões já vêm comentadas.`:'Aqui o gabarito oficial já aparece ao responder.'}${E.c<Q.length?(sample?' Nas demais, toque em “Comentar com o Claude” depois de responder.':' As demais estão sendo preparadas.'):''}</p>${E.c<Q.length&&sample?`<label for="auto"><input type="checkbox" id="auto" ${S.auto?'checked':''}> Comentar sozinho sempre que eu responder</label>`:''}<p><button class="alt" data-k="zera">Zerar respostas desta especialidade</button></p>`;
+ const er=Q.filter(q=>kind(q,R(q))==='no').length,sm=sum(E);top_(E.t,E.n+' questões',volta());
+ let h=(sm.o+sm.e?`<p>Você respondeu <b>${sm.o+sm.e}</b> e acertou <b>${sm.o}</b> (${Math.round(sm.o/(sm.o+sm.e)*100)}%).</p>`:'')+'<h2>Blocos</h2><div class="bl">';
+ for(let x=0;x<Q.length;x+=10){const b=Q.slice(x,x+10);let n=0,o=0;b.forEach(q=>{if(R(q))n++;if(kind(q,R(q))==='ok')o++});h+=`<button data-b="${x}" class="${n===b.length?'done':''}">${x/10+1}<small>${n?`${o} certa${o===1?"":"s"} em ${n}`:`${x+1} a ${x+b.length}`}</small></button>`}
+ app.innerHTML=h+'</div>'+(er?`<p><button class="go" data-k="erros">${er>1?`Revisar meus ${er} erros`:"Revisar meu erro"}</button></p>`:'')+`<h2>Comentários</h2><p>${E.c===Q.length?'Todas vêm comentadas, alternativa por alternativa. '+(E.prova?'Em dezembro de 2026, parte das doses e condutas foi comparada com diretrizes, e parte ainda não. A página de cada especialidade diz em que pé está. ':E.s==='terapia-intensiva-e-emergencia'?'Nesta especialidade, as principais doses e condutas foram conferidas em diretrizes em dezembro de 2026. ':['cardiologia','endocrinologia-e-metabologia','gastroenterologia-e-hepatologia','hematologia','infectologia','nefrologia','neurologia','pneumologia'].includes(E.s)?'Em dezembro de 2026, doses e condutas desta especialidade foram relidas, e parte dos pontos que mudaram ou geravam dúvida foi comparada com diretrizes. ':'Em dezembro de 2026, doses e condutas desta especialidade foram relidas, mas ainda não comparadas com diretrizes. ')+'Os comentários foram escritos pelo Claude (IA), sem revisão de especialista: servem para estudo. Confira doses e condutas na diretriz atual antes de usar com paciente.':E.c?`${E.c} de ${Q.length} questões já vêm comentadas.`:'Aqui o gabarito oficial já aparece ao responder.'}${E.c<Q.length?(sample?' Nas demais, toque em “Comentar com o Claude” depois de responder.':' As demais estão sendo preparadas.'):''}</p>${E.c<Q.length&&sample?`<label for="auto"><input type="checkbox" id="auto" ${S.auto?'checked':''}> Comentar sozinho sempre que eu responder</label>`:''}<p><button class="alt" data-k="zera">Zerar respostas ${E.prova?'desta prova':'desta especialidade'}</button></p><p class="mut">Zera também essas questões na aba ${E.prova?'Por especialidade':'Por prova'}.</p>`;
 }
 const src=u=>`data-f="${u}"${F[u]?` src="${F[u]}"`:''}`;
 const blob=u=>{const b=atob(F[u].split(',')[1]),n=new Uint8Array(b.length);for(let i=0;i<b.length;i++)n[i]=b.charCodeAt(i);return new Blob([n],{type:'image/jpeg'})};
@@ -88,20 +100,20 @@ const cm=q=>C[q.i]||G[q.i];
 function ops(q,a){const c=a&&cm(q);return q.o.map((o,k)=>{const l=L[k],r=ok(q,l),t=q.oi?`<img class="fig" alt="Figura da alternativa ${l}" ${src(q.oi[k])}>`:esc(o);
  return a?`<div class="op ${r?'ok':l===a&&q.g!=='X'?'no':''}"><b class="l">${l}</b><span>${t}${l===a?' <b>(sua resposta)</b>':''}</span>${c&&c.c?.[k]?`<div class="c">${q.g==='X'||c.d?'':`<span class="v">${r?'Correta.':'Errada.'}</span> `}${esc(c.c[k])}</div>`:''}</div>`:`<button class="op" data-a="${l}"><b class="l">${l}</b><span>${t}</span></button>`}).join('')}
 function quest(){
- const L_=lista,q=Q[L_[pos]],a=A(E.s)[q.i],c=cm(q),x=view==='erros'?0:0;
+ const L_=lista,q=Q[L_[pos]],a=R(q),c=cm(q);
  top_(E.t,view==='erros'?'Revisão dos erros':`Bloco ${Math.floor(L_[0]/10)+1}`,['esp','Voltar aos blocos']);
- const dots=L_.length<=10?'<div class="dots">'+L_.map((j,p)=>{const k=kind(Q[j],A(E.s)[Q[j].i]);return`<button data-i="${p}" class="${k}" aria-current="${p===pos}" aria-label="Questão ${p+1}">${p+1}</button>`}).join('')+'</div>':`<p class="tag">${pos+1} de ${L_.length}</p>`;
+ const dots=L_.length<=10?'<div class="dots">'+L_.map((j,p)=>{const k=kind(Q[j],R(Q[j]));return`<button data-i="${p}" class="${k}" aria-current="${p===pos}" aria-label="Questão ${p+1}">${p+1}</button>`}).join('')+'</div>':`<p class="tag">${pos+1} de ${L_.length}</p>`;
  const k=kind(q,a),msg=!a?'':q.g==='X'?'Questão anulada pela banca.':a==='-'?`A correta é ${q.g}.`:k==='ok'?'Você acertou.'+(q.g.length>1?` A banca aceitou ${q.g.replace('/',' e ')}.`:''):`Você marcou ${a}. A correta é ${q.g.replace('/',' ou ')}.`;
- app.innerHTML=dots+`<p class="tag">${esc(q.p)} · questão ${q.n}</p><p class="st">${esc(q.q)}</p>`+(q.im||[]).map(u=>`<img class="fig" alt="Figura da questão" ${src(u)}>`).join('')+(q.nota?`<p class="mut">${esc(q.nota)}</p>`:'')+(a?`<p class="res" id="res" tabindex="-1" style="color:var(--${k==='ok'?'ok':k==='no'?'no':'ink'})">${msg}</p>`:'')+ops(q,a)
+ app.innerHTML=dots+`<p class="tag">${esc(q.p)} · questão ${q.n}${E.prova&&a?' · '+esc(nomeE(q.x)):''}</p><p class="st">${esc(q.q)}</p>`+(q.im||[]).map(u=>`<img class="fig" alt="Figura da questão" ${src(u)}>`).join('')+(q.nota?`<p class="mut">${esc(q.nota)}</p>`:'')+(a?`<p class="res" id="res" tabindex="-1" style="color:var(--${k==='ok'?'ok':k==='no'?'no':'ink'})">${msg}</p>`:'')+ops(q,a)
  +(a?(c?`${c.k?`<div class="key"><b>Ponto-chave</b>${esc(c.k)}</div>`:''}${c.x?`<div class="obs"><b>Além da prova</b>${esc(c.x)}</div>`:''}${G[q.i]&&!C[q.i]?`<p class="mut">Comentário escrito pelo Claude na hora, sem revisão. Confira doses e condutas antes de usar na prática. <button class="alt" data-k="gera">Reescrever</button></p>`:''}`:!sample?'<p class="mut">O comentário desta questão ainda está sendo preparado.</p>':`<p><button class="go" data-k="gera" ${busy[q.i]?'disabled':''}>${busy[q.i]?'Escrevendo o comentário…':'Comentar com o Claude'}</button></p>${err[q.i]?`<p class="mut" role="status">${esc(err[q.i])}</p>`:''}`):'')
  +`<p>${pos?'<button class="alt" data-m="-1">Anterior</button>':''}${pos<L_.length-1?`<button class="${a?'go':'alt'}" data-m="1">${a?'Próxima':'Pular'}</button>`:'<button class="go" data-k="fim">Ver resultado</button>'}${a?'':'<button class="alt" data-k="ver">Mostrar resposta</button>'}</p>`;
 }
 function fim(){
- const a=A(E.s);let o=0,n=0;const er=[];lista.forEach((j,p)=>{const k=kind(Q[j],a[Q[j].i]);if(k==='ok')o++;if(k==='ok'||k==='no')n++;if(k==='no')er.push(p)});
+ let o=0,n=0;const er=[];lista.forEach((j,p)=>{const k=kind(Q[j],R(Q[j]));if(k==='ok')o++;if(k==='ok'||k==='no')n++;if(k==='no')er.push(p)});
  const nx=lista[lista.length-1]+1;
- app.innerHTML=`<h2>Resultado</h2><p class="big">${o}/${n}</p><p>${n?Math.round(o/n*100)+'% de acerto nas respondidas.':'Nenhuma questão respondida.'}</p>`+(er.length?'<h2>Para revisar</h2>'+er.map(p=>{const q=Q[lista[p]];return`<button class="op" data-i="${p}"><b class="l">${p+1}</b><span>${esc(q.q.slice(0,110))}…<br><span class="mut">Você marcou ${a[q.i]}, o gabarito é ${q.g}</span></span></button>`}).join(''):'')+`<p>${view!=='erros'&&nx<Q.length?`<button class="go" data-b="${nx}">Próximo bloco</button>`:''}${view!=='erros'?'<button class="alt" data-k="refaz">Refazer este bloco</button>':''}<button class="alt" data-k="esp">Voltar aos blocos</button></p>`;
+ app.innerHTML=`<h2>Resultado</h2><p class="big">${o}/${n}</p><p>${n?Math.round(o/n*100)+'% de acerto nas respondidas.':'Nenhuma questão respondida.'}</p>`+(er.length?'<h2>Para revisar</h2>'+er.map(p=>{const q=Q[lista[p]];return`<button class="op" data-i="${p}"><b class="l">${p+1}</b><span>${esc(q.q.slice(0,110))}…<br><span class="mut">Você marcou ${R(q)}, o gabarito é ${q.g}</span></span></button>`}).join(''):'')+`<p>${view!=='erros'&&nx<Q.length?`<button class="go" data-b="${nx}">Próximo bloco</button>`:''}${view!=='erros'?'<button class="alt" data-k="refaz">Refazer este bloco</button>':''}<button class="alt" data-k="esp">Voltar aos blocos</button></p>`;
 }
-const draw=()=>view==='home'?home():view==='esp'?esp():quest();
+const draw=()=>view==='home'||view==='provas'?home():view==='esp'?esp():quest();
 async function gera(q){
  if(busy[q.i])return;if(!sample){err[q.i]='O comentário automático não está disponível nesta tela. Abra o quiz pelo Claude, com a sua conta.';draw();return}
  busy[q.i]=1;err[q.i]='';const y=scrollY;draw();scrollTo(0,y);
@@ -123,35 +135,36 @@ ${q.o.map((t,k)=>L[k]+') '+(t||'(figura)')).join('\n')}`,o);
  delete busy[q.i];if((view==='q'||view==='erros')&&lista&&Q[lista[pos]]===q&&!naTelaFim){const z=scrollY;draw();scrollTo(0,z)}
 }
 let naTelaFim=false;
-const buscaG=q=>{if(db&&!cm(q))db.doc('comentarios/q'+q.i).get().then(s=>{if(s.exists&&!cm(q)){G[q.i]=s.data();if(lista&&Q[lista[pos]]===q&&A(E.s)[q.i]&&!naTelaFim){const y=scrollY;draw();scrollTo(0,y)}}}).catch(()=>{})};
+const buscaG=q=>{if(db&&!cm(q))db.doc('comentarios/q'+q.i).get().then(s=>{if(s.exists&&!cm(q)){G[q.i]=s.data();if(lista&&Q[lista[pos]]===q&&R(q)&&!naTelaFim){const y=scrollY;draw();scrollTo(0,y)}}}).catch(()=>{})};
 const vai=()=>{naTelaFim=false;draw();scrollTo(0,0);if(lista)buscaG(Q[lista[pos]])};
+const apaga=l=>{l.forEach(q=>delete A(q.x)[q.i]);new Set(l.map(q=>q.x)).forEach(sync)};
 const ir=h=>{if(location.hash.slice(1)===h)rota();else location.hash=h};
-const rota=()=>{const h=location.hash.slice(1);if(M.some(m=>m.s===h)){if(E?.s===h&&Q.length){view='esp';lista=null;vai()}else abrir(h)}else{view='home';lista=null;home();scrollTo(0,0)}};
+const rota=()=>{const h=location.hash.slice(1);if(M.some(m=>m.s===h)||P.some(p=>p.s===h)){if(E?.s===h&&Q.length){view='esp';lista=null;vai()}else abrir(h)}else{view=h==='provas'?'provas':'home';lista=null;E=null;Q=[];home();scrollTo(0,0)}};
 addEventListener('hashchange',rota);
 document.addEventListener('change',e=>{if(e.target.id==='auto'){S.auto=e.target.checked;save()}});
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.e){if(E?.s===d.e&&!Q.length)abrir(d.e);else ir(d.e);return}
- if(d.b!==undefined){const x=+d.b;view='q';lista=Q.slice(x,x+10).map((_,j)=>x+j);pos=Math.max(0,lista.findIndex(j=>!A(E.s)[Q[j].i]));return vai()}
+ if(d.b!==undefined){const x=+d.b;view='q';lista=Q.slice(x,x+10).map((_,j)=>x+j);pos=Math.max(0,lista.findIndex(j=>!R(Q[j])));return vai()}
  if(d.i!==undefined){pos=+d.i;return vai()}
  if(d.m){pos+=+d.m;return vai()}
- if(d.a||d.k==='ver'){const q=Q[lista[pos]];A(E.s)[q.i]=d.a||'-';tally();sync(E.s);draw();const r=$('res');r.focus({preventScroll:true});r.scrollIntoView({block:'start'});if(S.auto&&!cm(q))gera(q);return}
+ if(d.a||d.k==='ver'){const q=Q[lista[pos]];A(q.x)[q.i]=d.a||'-';sync(q.x);draw();const r=$('res');r.focus({preventScroll:true});r.scrollIntoView({block:'start'});if(S.auto&&!cm(q))gera(q);return}
  switch(d.k){
   case'home':return ir('');
+  case'provas':return ir('provas');
   case'esp':view='esp';lista=null;return vai();
-  case'erros':view='erros';lista=Q.map((q,j)=>j).filter(j=>kind(Q[j],A(E.s)[Q[j].i])==='no');pos=0;return vai();
+  case'erros':view='erros';lista=Q.map((q,j)=>j).filter(j=>kind(Q[j],R(Q[j]))==='no');pos=0;return vai();
   case'fim':naTelaFim=true;fim();return scrollTo(0,0);
-  case'refaz':lista.forEach(j=>delete A(E.s)[Q[j].i]);pos=0;tally();sync(E.s);return vai();
-  case'zera':if(t.dataset.c){S.a[E.s]={};tally();sync(E.s);return vai()}t.dataset.c=1;t.textContent='Toque de novo para confirmar';return;
+  case'refaz':apaga(lista.map(j=>Q[j]));pos=0;return vai();
+  case'zera':if(t.dataset.c){apaga(Q);return vai()}t.dataset.c=1;t.textContent='Toque de novo para confirmar';return;
   case'gera':return gera(Q[lista[pos]]);
  }});
 rota();
 (async()=>{const c=window.claude;if(!c?.use)return;
- c.use('sample').then(s=>{sample=s;if(view!=='home'&&Q.length&&!naTelaFim)draw()}).catch(()=>{});
+ c.use('sample').then(s=>{sample=s;if(Q.length&&!naTelaFim)draw()}).catch(()=>{});
  try{db=await c.use('db');const u=await c.use('user');if(db&&lista)buscaG(Q[lista[pos]]);
   const id=u&&await u.id();if(!db||!id)return;const col=db.collection('data/users/'+id);const sn=await col.get();
   sn.docs.forEach(x=>{const s=x.id,v=x.data();if(M.some(m=>m.s===s)&&v?.a)S.a[s]={...v.a,...(S.a[s]||{})}});ucol=col;save();
-  if(Q.length){tally();if(view==='esp')draw()}
-  for(const m of M)if(S.a[m.s]&&Object.keys(S.a[m.s]).length&&!S.r?.[m.s])get('dados/'+m.s+'.json').then(q=>{let o=0,e=0;for(const y of q){const k=kind(y,S.a[m.s][y.i]);if(k==='ok')o++;if(k==='no')e++}(S.r=S.r||{})[m.s]={o,e};save();if(view==='home')home()}).catch(()=>{});
+  if(view!=='q'&&view!=='erros')Q.length||!E?draw():0;
  }catch(e){}
 })();
 }</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
