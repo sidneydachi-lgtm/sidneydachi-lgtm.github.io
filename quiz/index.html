@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Quiz Provas R+</title>
+<meta name="claude:search" content="Banco de questões clicável com 26 provas de residência R+ em Clínica Médica (AMRIGS, AMP, ENARE, SUS-SP, USP-RP e USP-SP, 2021 a 2026), 1.660 questões separadas por especialidade em blocos de 10. A pessoa responde, vê o gabarito e o comentário de cada alternativa, acompanha o placar e revisa os erros. Simulado, flashcards de prova.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0f4a56"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quiz R+">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f24);--ink:light-dark(#14262b,#e8f1f1);--mut:light-dark(#4d6268,#a3b9bd);--band:light-dark(#0f4a56,#0a3640);--soft:light-dark(#e9f2f1,#15323a);--line:light-dark(#b9cdcf,#365660);--ok:light-dark(#11693f,#7fdcab);--okb:light-dark(#dff3e7,#123d2b);--no:light-dark(#a8321a,#ffab94);--nob:light-dark(#fbe8e2,#47221a);--acc:#ffc94d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:780px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--band);color:#fff;padding:16px 0}
+h1{font-size:26px;line-height:1.1;margin:0}header p{margin:4px 0 0;color:#cfe3e4;font-size:15px}
+header button{background:#ffffff1f;border:0;border-radius:8px;padding:6px 14px;margin-bottom:10px}
+main{padding:18px 0 60px}h2{font-size:21px;line-height:1.25;margin:18px 0 8px}
+.esp{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px}
+.esp:hover,button.op:hover{background:var(--soft)}
+.esp span{display:flex;justify-content:space-between;gap:12px}.esp b{font-size:18px}
+.bar{height:8px;border-radius:4px;background:var(--soft);display:flex;overflow:hidden;margin-top:6px}.bar i{background:var(--ok)}.bar i+i{background:var(--no)}
+.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.bl button{border:1px solid var(--line);border-radius:10px;background:none;padding:8px 6px;line-height:1.25}.bl small{display:block;color:var(--mut);font-size:14px}
+.bl .done{background:var(--okb);border-color:var(--ok)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:16px}
+.dots button{border:1px solid var(--line);background:none;border-radius:6px;padding:0;font-size:15px}
+.dots .ok{background:var(--okb);color:var(--ok);border-color:var(--ok);font-weight:700}.dots .no{background:var(--nob);color:var(--no);border-color:var(--no);font-weight:700}.dots .na{background:var(--soft)}
+.dots [aria-current=true]{box-shadow:0 0 0 3px var(--acc)}
+.tag,.mut{color:var(--mut);font-size:15px}.tag{margin:0 0 6px}.st{white-space:pre-line;margin-top:0}
+.fig{display:block;min-height:40px;max-width:100%;height:auto;border-radius:8px;margin:10px 0;background:#fff}
+.op{display:grid;grid-template-columns:32px 1fr;gap:4px 10px;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.op b.l{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.op.ok{border:2px solid var(--ok);background:var(--okb)}.op.no{border:2px solid var(--no);background:var(--nob)}
+.op.ok .l{background:var(--ok);color:var(--bg)}.op.no .l{background:var(--no);color:var(--bg)}
+.op .c{grid-column:2;border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:16px}
+.v{font-weight:700;color:var(--no)}.op.ok .v{color:var(--ok)}
+.res{font-weight:700;font-size:19px;margin:16px 0 0}
+.key,.obs{border-radius:10px;padding:12px 14px;margin:12px 0;background:var(--soft)}.obs{background:none;border:1px dashed var(--mut)}.key b,.obs b{display:block}
+.go{border:0;border-radius:10px;background:var(--band);color:#fff;font-weight:700;padding:12px 18px;margin:6px 8px 6px 0}
+.alt{border:1px solid var(--line);border-radius:10px;background:none;padding:12px 18px;margin:6px 8px 6px 0}
+.go:disabled{opacity:.6}.big{font-size:52px;font-weight:700;line-height:1;margin:6px 0}
+label{display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;flex:none}
+</style></head><body>
+<header><div class="in" id="top"><h1>Quiz Provas R+</h1><p>1.660 questões de Clínica Médica por especialidade</p></div></header>
+<main><div class="in" id="app"><p>Abrindo as questões…</p></div></main>
+<script type="application/json" id="meta">[{"s": "cardiologia", "t": "Cardiologia", "n": 231, "c": 231}, {"s": "infectologia", "t": "Infectologia", "n": 196, "c": 196}, {"s": "gastroenterologia-e-hepatologia", "t": "Gastroenterologia e hepatologia", "n": 195, "c": 195}, {"s": "endocrinologia-e-metabologia", "t": "Endocrinologia e metabologia", "n": 165, "c": 165}, {"s": "pneumologia", "t": "Pneumologia", "n": 127, "c": 127}, {"s": "nefrologia", "t": "Nefrologia", "n": 119, "c": 119}, {"s": "neurologia", "t": "Neurologia", "n": 110, "c": 110}, {"s": "hematologia", "t": "Hematologia", "n": 102, "c": 102}, {"s": "reumatologia", "t": "Reumatologia", "n": 92, "c": 92}, {"s": "terapia-intensiva-e-emergencia", "t": "Terapia intensiva e emergência", "n": 77, "c": 77}, {"s": "oncologia", "t": "Oncologia", "n": 76, "c": 76}, {"s": "medicina-hospitalar-preventiva-e-etica", "t": "Medicina hospitalar, preventiva e ética", "n": 56, "c": 56}, {"s": "dermatologia", "t": "Dermatologia", "n": 41, "c": 41}, {"s": "geriatria", "t": "Geriatria", "n": 31, "c": 31}, {"s": "psiquiatria", "t": "Psiquiatria", "n": 24, "c": 24}, {"s": "cuidados-paliativos", "t": "Cuidados paliativos", "n": 18, "c": 18}]</script>
+<script>{
+const M=JSON.parse(document.getElementById('meta').textContent),$=i=>document.getElementById(i),app=$('app'),L='ABCDE',KEY='provasrmais-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={a:{},auto:false},E=null,Q=[],C={},G={},F={},pos=0,view='home',lista=null,busy={},err={},db=null,sample=null,ucol=null;
+const load=()=>{try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.a)S={a:d.a,auto:!!d.auto}}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+load();
+// S.a = {especialidade:{idQuestao:letra}}, '-' = resposta vista sem responder
+const A=s=>S.a[s]||(S.a[s]={});
+const ok=(q,l)=>q.g&&q.g!=='X'&&q.g.split('/').includes(l);
+const kind=(q,l)=>!l?'':q.g==='X'||l==='-'?'na':ok(q,l)?'ok':'no';
+let tmr={};
+const sync=s=>{save();if(!ucol)return;clearTimeout(tmr[s]);tmr[s]=setTimeout(()=>ucol.doc(s).set({a:A(s),t:Date.now()}).catch(()=>{}),900)};
+const res={}; // placar por especialidade guardado localmente
+const sum=s=>{const r=S.r?.[s];return r||{o:0,e:0}};
+const tally=()=>{if(!E||!Q.length)return;let o=0,e=0;for(const q of Q){const k=kind(q,A(E.s)[q.i]);if(k==='ok')o++;if(k==='no')e++}(S.r=S.r||{})[E.s]={o,e};save()};
+const saveR=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.r)S.r=d.r}catch(e){}
+const top_=(h,p,b)=>{$('top').innerHTML=(b?`<button data-k="${b[0]}">${b[1]}</button>`:'')+`<h1>${esc(h)}</h1><p>${esc(p)}</p>`};
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+async function abrir(s){
+ E=M.find(m=>m.s===s);view='esp';lista=null;Q=[];top_(E.t,E.n+' questões',['home','Especialidades']);app.innerHTML='<p>Abrindo as questões…</p>';
+ try{const[q,c]=await Promise.all([get('dados/'+s+'.json'),get('coment/'+s+'.json').catch(()=>[])]);if(E.s!==s)return;Q=q;for(const x of c)C[x.i]=x;get('figs/'+s+'.json').then(f=>{Object.assign(F,f);document.querySelectorAll('img[data-f]').forEach(im=>{if(F[im.dataset.f])im.src=F[im.dataset.f]})}).catch(()=>{});tally();draw()}
+ catch(e){app.innerHTML='<p>Não consegui abrir as questões. Verifique a internet.</p><button class="go" data-e="'+s+'">Tentar de novo</button>'}
+}
+function home(){
+ top_('Quiz Provas R+','1.660 questões de Clínica Médica por especialidade');
+ let o=0,e=0;M.forEach(m=>{const r=sum(m.s);o+=r.o;e+=r.e});
+ app.innerHTML=`<p>${o+e?`Você respondeu <b>${o+e}</b> questões e acertou <b>${Math.round(o/(o+e)*100)}%</b>.`:'Escolha uma especialidade. As questões vêm em blocos de 10, das provas mais recentes para as mais antigas.'}</p>`+M.map(m=>{const r=sum(m.s);return`<button class="esp" data-e="${m.s}"><span><b>${esc(m.t)}</b><span>${m.n}</span></span><span class="mut">${r.o+r.e?`${r.o} certas, ${r.e} erradas`:'Não iniciada'}${m.c?` · ${m.c===m.n?'toda comentada':m.c+' já comentadas'}`:''}</span><div class="bar"><i style="width:${r.o/m.n*100}%"></i><i style="width:${r.e/m.n*100}%"></i></div></button>`}).join('')+`<p class="mut">Provas: AMRIGS 2022 a 2026, AMP 2021 a 2026, ENARE 2025 e 2026, SUS-SP 2022 a 2026, USP-RP 2023 a 2026 e USP-SP 2024 a 2026.</p>`;
+}
+function esp(){
+ const a=A(E.s),er=Q.filter(q=>kind(q,a[q.i])==='no').length;top_(E.t,E.n+' questões',['home','Especialidades']);
+ let h='<h2>Blocos</h2><div class="bl">';
+ for(let x=0;x<Q.length;x+=10){const b=Q.slice(x,x+10);let n=0,o=0;b.forEach(q=>{if(a[q.i])n++;if(kind(q,a[q.i])==='ok')o++});h+=`<button data-b="${x}" class="${n===b.length?'done':''}">${x/10+1}<small>${n?`${o} certas em ${n}`:`${x+1} a ${x+b.length}`}</small></button>`}
+ app.innerHTML=h+'</div>'+(er?`<p><button class="go" data-k="erros">Revisar meus ${er} erros</button></p>`:'')+`<h2>Comentários</h2><p>${E.c===Q.length?'Todas vêm comentadas, alternativa por alternativa. '+(E.s==='terapia-intensiva-e-emergencia'?'Nesta especialidade, as principais doses e condutas foram conferidas em diretrizes em dezembro de 2026. ':'')+'Os comentários foram escritos pelo Claude (IA), sem revisão de especialista: servem para estudo. Confira doses e condutas na diretriz atual antes de usar com paciente.':E.c?`${E.c} de ${Q.length} questões já vêm comentadas.`:'Aqui o gabarito oficial já aparece ao responder.'}${E.c<Q.length?(sample?' Nas demais, toque em “Comentar com o Claude” depois de responder.':' As demais estão sendo preparadas.'):''}</p>${E.c<Q.length&&sample?`<label for="auto"><input type="checkbox" id="auto" ${S.auto?'checked':''}> Comentar sozinho sempre que eu responder</label>`:''}<p><button class="alt" data-k="zera">Zerar respostas desta especialidade</button></p>`;
+}
+const src=u=>`data-f="${u}"${F[u]?` src="${F[u]}"`:''}`;
+const blob=u=>{const b=atob(F[u].split(',')[1]),n=new Uint8Array(b.length);for(let i=0;i<b.length;i++)n[i]=b.charCodeAt(i);return new Blob([n],{type:'image/jpeg'})};
+const cm=q=>C[q.i]||G[q.i];
+function ops(q,a){const c=a&&cm(q);return q.o.map((o,k)=>{const l=L[k],r=ok(q,l),t=q.oi?`<img class="fig" alt="Figura da alternativa ${l}" ${src(q.oi[k])}>`:esc(o);
+ return a?`<div class="op ${r?'ok':l===a&&q.g!=='X'?'no':''}"><b class="l">${l}</b><span>${t}${l===a?' <b>(sua resposta)</b>':''}</span>${c&&c.c?.[k]?`<div class="c">${q.g==='X'||c.d?'':`<span class="v">${r?'Correta.':'Errada.'}</span> `}${esc(c.c[k])}</div>`:''}</div>`:`<button class="op" data-a="${l}"><b class="l">${l}</b><span>${t}</span></button>`}).join('')}
+function quest(){
+ const L_=lista,q=Q[L_[pos]],a=A(E.s)[q.i],c=cm(q),x=view==='erros'?0:0;
+ top_(E.t,view==='erros'?'Revisão dos erros':`Bloco ${Math.floor(L_[0]/10)+1}`,['esp','Voltar aos blocos']);
+ const dots=L_.length<=10?'<div class="dots">'+L_.map((j,p)=>{const k=kind(Q[j],A(E.s)[Q[j].i]);return`<button data-i="${p}" class="${k}" aria-current="${p===pos}" aria-label="Questão ${p+1}">${p+1}</button>`}).join('')+'</div>':`<p class="tag">${pos+1} de ${L_.length}</p>`;
+ const k=kind(q,a),msg=!a?'':q.g==='X'?'Questão anulada pela banca.':a==='-'?`A correta é ${q.g}.`:k==='ok'?'Você acertou.'+(q.g.length>1?` A banca aceitou ${q.g.replace('/',' e ')}.`:''):`Você marcou ${a}. A correta é ${q.g.replace('/',' ou ')}.`;
+ app.innerHTML=dots+`<p class="tag">${esc(q.p)} · questão ${q.n}</p><p class="st">${esc(q.q)}</p>`+(q.im||[]).map(u=>`<img class="fig" alt="Figura da questão" ${src(u)}>`).join('')+(q.nota?`<p class="mut">${esc(q.nota)}</p>`:'')+(a?`<p class="res" id="res" tabindex="-1" style="color:var(--${k==='ok'?'ok':k==='no'?'no':'ink'})">${msg}</p>`:'')+ops(q,a)
+ +(a?(c?`${c.k?`<div class="key"><b>Ponto-chave</b>${esc(c.k)}</div>`:''}${c.x?`<div class="obs"><b>Além da prova</b>${esc(c.x)}</div>`:''}${G[q.i]&&!C[q.i]?`<p class="mut">Comentário escrito pelo Claude na hora, sem revisão. Confira doses e condutas antes de usar na prática. <button class="alt" data-k="gera">Reescrever</button></p>`:''}`:!sample?'<p class="mut">O comentário desta questão ainda está sendo preparado.</p>':`<p><button class="go" data-k="gera" ${busy[q.i]?'disabled':''}>${busy[q.i]?'Escrevendo o comentário…':'Comentar com o Claude'}</button></p>${err[q.i]?`<p class="mut" role="status">${esc(err[q.i])}</p>`:''}`):'')
+ +`<p>${pos?'<button class="alt" data-m="-1">Anterior</button>':''}${pos<L_.length-1?`<button class="${a?'go':'alt'}" data-m="1">${a?'Próxima':'Pular'}</button>`:'<button class="go" data-k="fim">Ver resultado</button>'}${a?'':'<button class="alt" data-k="ver">Mostrar resposta</button>'}</p>`;
+}
+function fim(){
+ const a=A(E.s);let o=0,n=0;const er=[];lista.forEach((j,p)=>{const k=kind(Q[j],a[Q[j].i]);if(k==='ok')o++;if(k==='ok'||k==='no')n++;if(k==='no')er.push(p)});
+ const nx=lista[lista.length-1]+1;
+ app.innerHTML=`<h2>Resultado</h2><p class="big">${o}/${n}</p><p>${n?Math.round(o/n*100)+'% de acerto nas respondidas.':'Nenhuma questão respondida.'}</p>`+(er.length?'<h2>Para revisar</h2>'+er.map(p=>{const q=Q[lista[p]];return`<button class="op" data-i="${p}"><b class="l">${p+1}</b><span>${esc(q.q.slice(0,110))}…<br><span class="mut">Você marcou ${a[q.i]}, o gabarito é ${q.g}</span></span></button>`}).join(''):'')+`<p>${view!=='erros'&&nx<Q.length?`<button class="go" data-b="${nx}">Próximo bloco</button>`:''}${view!=='erros'?'<button class="alt" data-k="refaz">Refazer este bloco</button>':''}<button class="alt" data-k="esp">Voltar aos blocos</button></p>`;
+}
+const draw=()=>view==='home'?home():view==='esp'?esp():quest();
+async function gera(q){
+ if(busy[q.i])return;if(!sample){err[q.i]='O comentário automático não está disponível nesta tela. Abra o quiz pelo Claude, com a sua conta.';draw();return}
+ busy[q.i]=1;err[q.i]='';const y=scrollY;draw();scrollTo(0,y);
+ try{
+  const figs=[...(q.im||[]),...(q.oi||[])],o={modelTier:'complex'};let img=false;
+  if(figs.length){try{if((await sample.limits()).images){o.images=figs.map(blob);img=true}}catch(e){}}
+  const r=await sample.json(`Você é preceptor de clínica médica e comenta uma questão de residência R+ para um médico residente, em português do Brasil.
+${q.g==='X'?'A banca ANULOU esta questão. Comente cada alternativa e, em "x", explique o provável motivo da anulação.':`Gabarito oficial: ${q.g}. Explique com base nele. Se a literatura atual divergir do gabarito, diga isso em "x".`}
+Seja exato: não invente estudos, números ou diretrizes; se não tiver certeza de um dado, omita. ${figs.length?(img?'As figuras da questão estão anexadas, na ordem em que aparecem.':'A questão tem figura que você não está vendo: diga isso em "x" e não descreva o que não viu.'):''}
+Responda só com JSON: {"c":[um texto de 1 a 3 frases por alternativa, na ordem, dizendo por que está certa ou errada, sem repetir "correta" ou "errada" no início],"k":"ponto-chave para a prova em 1 a 3 frases","x":"observação opcional ou texto vazio"}
+
+QUESTÃO (${q.p}, nº ${q.n}):
+${q.q}
+${q.o.map((t,k)=>L[k]+') '+(t||'(figura)')).join('\n')}`,o);
+  if(!r||!Array.isArray(r.c)||r.c.length<q.o.length)throw Error('formato');
+  const d={i:q.i,c:r.c.slice(0,q.o.length).map(String),k:String(r.k||''),x:String(r.x||'')};G[q.i]=d;
+  if(db)db.doc('comentarios/q'+q.i).set(d).catch(()=>{});
+ }catch(e){err[q.i]=e?.code==='rate_limited'?'Limite de uso atingido por agora. Tente de novo mais tarde.':e?.code==='not_granted'?'Você não autorizou o uso do Claude nesta página.':'Não consegui escrever o comentário. Tente de novo.'}
+ delete busy[q.i];if((view==='q'||view==='erros')&&lista&&Q[lista[pos]]===q&&!naTelaFim){const z=scrollY;draw();scrollTo(0,z)}
+}
+let naTelaFim=false;
+const buscaG=q=>{if(db&&!cm(q))db.doc('comentarios/q'+q.i).get().then(s=>{if(s.exists&&!cm(q)){G[q.i]=s.data();if(lista&&Q[lista[pos]]===q&&A(E.s)[q.i]&&!naTelaFim){const y=scrollY;draw();scrollTo(0,y)}}}).catch(()=>{})};
+const vai=()=>{naTelaFim=false;draw();scrollTo(0,0);if(lista)buscaG(Q[lista[pos]])};
+const ir=h=>{if(location.hash.slice(1)===h)rota();else location.hash=h};
+const rota=()=>{const h=location.hash.slice(1);if(M.some(m=>m.s===h)){if(E?.s===h&&Q.length){view='esp';lista=null;vai()}else abrir(h)}else{view='home';lista=null;home();scrollTo(0,0)}};
+addEventListener('hashchange',rota);
+document.addEventListener('change',e=>{if(e.target.id==='auto'){S.auto=e.target.checked;save()}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.e){if(E?.s===d.e&&!Q.length)abrir(d.e);else ir(d.e);return}
+ if(d.b!==undefined){const x=+d.b;view='q';lista=Q.slice(x,x+10).map((_,j)=>x+j);pos=Math.max(0,lista.findIndex(j=>!A(E.s)[Q[j].i]));return vai()}
+ if(d.i!==undefined){pos=+d.i;return vai()}
+ if(d.m){pos+=+d.m;return vai()}
+ if(d.a||d.k==='ver'){const q=Q[lista[pos]];A(E.s)[q.i]=d.a||'-';tally();sync(E.s);draw();const r=$('res');r.focus({preventScroll:true});r.scrollIntoView({block:'start'});if(S.auto&&!cm(q))gera(q);return}
+ switch(d.k){
+  case'home':return ir('');
+  case'esp':view='esp';lista=null;return vai();
+  case'erros':view='erros';lista=Q.map((q,j)=>j).filter(j=>kind(Q[j],A(E.s)[Q[j].i])==='no');pos=0;return vai();
+  case'fim':naTelaFim=true;fim();return scrollTo(0,0);
+  case'refaz':lista.forEach(j=>delete A(E.s)[Q[j].i]);pos=0;tally();sync(E.s);return vai();
+  case'zera':if(t.dataset.c){S.a[E.s]={};tally();sync(E.s);return vai()}t.dataset.c=1;t.textContent='Toque de novo para confirmar';return;
+  case'gera':return gera(Q[lista[pos]]);
+ }});
+rota();
+(async()=>{const c=window.claude;if(!c?.use)return;
+ c.use('sample').then(s=>{sample=s;if(view!=='home'&&Q.length&&!naTelaFim)draw()}).catch(()=>{});
+ try{db=await c.use('db');const u=await c.use('user');if(db&&lista)buscaG(Q[lista[pos]]);
+  const id=u&&await u.id();if(!db||!id)return;const col=db.collection('data/users/'+id);const sn=await col.get();
+  sn.docs.forEach(x=>{const s=x.id,v=x.data();if(M.some(m=>m.s===s)&&v?.a)S.a[s]={...v.a,...(S.a[s]||{})}});ucol=col;save();
+  if(Q.length){tally();if(view==='esp')draw()}
+  for(const m of M)if(S.a[m.s]&&Object.keys(S.a[m.s]).length&&!S.r?.[m.s])get('dados/'+m.s+'.json').then(q=>{let o=0,e=0;for(const y of q){const k=kind(y,S.a[m.s][y.i]);if(k==='ok')o++;if(k==='no')e++}(S.r=S.r||{})[m.s]={o,e};save();if(view==='home')home()}).catch(()=>{});
+ }catch(e){}
+})();
+}</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
